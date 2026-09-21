@@ -1,0 +1,41 @@
+*[title]{
+    color: red;
+}
+p[title]{
+    color: brown;
+}
+*[title="hello"]{
+    color: rgb(13, 255, 0);
+}
+a[href^="http://"] {
+	color: red;
+}
+a[href$=".html"] {
+	color: orange;
+}
+p[title*="hello"] {
+	color: green;
+}
+p[class~="top-"] {
+	color: blue;
+}
+a {
+	color: blue;
+    text-decoration: none;
+}
+a:hover {
+    color: red;
+	text-decoration: underline;
+}
+li{
+    border: 1px solid red;
+    width: 100px;
+}
+li:empty{
+    border: 1px solid blue;
+    width: 100px;
+}
+li:not(:first-of-type, :last-of-type){
+    border: 1px solid green;
+    width: 100px;
+}
