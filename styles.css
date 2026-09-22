@@ -1,3 +1,6 @@
+h1, h2, p, i, ul{
+    width: 500px;
+}
 h1{
     color: blue;
     text-align: center;
@@ -5,9 +8,11 @@ h1{
 h2{
     color: green;
     text-align: center;
+    font-weight: normal;
 }
 p{
     text-indent: 40px;
+    text-align: justify;
 }
 i{
     color: green;
