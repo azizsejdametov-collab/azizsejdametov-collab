@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+</head>
+<body>
+<div id="elem393_1"><span>tag</span>text<!--com--></div>
+<script> // 393 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem393_1');
+	console.log(elem.lastChild);
+	console.log(elem.lastElementChild);
+}
+</script>
+
+<div><span id="elem393_2">tag</span><!--com--><b>next</b></div>
+<script> // 393 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem393_2');
+	console.log(elem.nextSibling);
+	console.log(elem.nextElementSibling);
+}
+</script>
+
+<div><b>prev</b><!--com--><span id="elem393_3">tag</span></div>
+<script> // 393 (3)
+'use strict';
+{
+	let elem = document.querySelector('#elem393_3');
+	console.log(elem.previousSibling);
+	console.log(elem.previousElementSibling);
+}
+</script>
+
+<div id="elem394">txt<b>tag</b><!--com-->txt<b>tag</b><!--com--></div>
+<script> // 394
+'use strict';
+{
+	let elem = document.querySelector('#elem394');
+	for (let node of elem.childNodes) {
+		console.log(node);
+	}
+}
+</script>
+
+<div id="elem395">txt<b>tag</b><!--com-->txt<b>tag</b><!--com--></div>
+<script> // 395
+'use strict';
+{
+	let elem = document.querySelector('#elem395');
+	for (let node of elem.childNodes) {
+		console.log(node.nodeName);
+	}
+}
+</script>
+
+<div id="elem396">txt<b>tag</b><!--com-->txt<b>tag</b><!--com--></div>
+<script> // 396
+'use strict';
+{
+	let elem = document.querySelector('#elem396');
+	for (let node of elem.childNodes) {
+		if (node.nodeType === 1 || node.nodeType === 3) {
+			console.log(node);
+		}
+	}
+}
+</script>
+
+<div id="elem397_1">txt<b>tag</b><!--com-->txt<b>tag</b><!--com--></div>
+<script> // 397 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem397_1');
+	for (let node of elem.childNodes) {
+		console.log(node.textContent);
+	}
+}
+</script>
+
+<div id="elem397_2">txt<b>tag</b><!--com-->txt<b>tag</b><!--com--></div>
+<script> // 397 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem397_2');
+	for (let node of elem.childNodes) {
+		if (node.nodeType === 3 || node.nodeType === 8) {
+			console.log(node.data);
+		}
+	}
+}
+</script>
+
+<div id="elem397_3">txt<b>tag</b><!--com-->txt<b>tag</b><!--com--></div>
+<script> // 397 (3)
+'use strict';
+{
+	let elem = document.querySelector('#elem397_3');
+	for (let node of elem.childNodes) {
+		if (node.nodeType === 1 || node.nodeType === 3) {
+			console.log(node.textContent);
+		}
+	}
+}
+</script>
+
+<div id="elem397_4">txt<b>tag</b><!--com-->txt<b>tag</b><!--com--></div>
+<script> // 397 (4)
+'use strict';
+{
+	let elem = document.querySelector('#elem397_4');
+	for (let node of elem.childNodes) {
+		node.textContent += node.nodeType;
+	}
+	console.log(elem.innerHTML);
+}
+</script>
+</body>
+</html>

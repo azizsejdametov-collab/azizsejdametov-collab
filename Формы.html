@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+</head>
+<body>
+<textarea id="ta398" placeholder="398: введите текст и уберите фокус"></textarea>
+<p id="p398"></p>
+<script> // 398
+'use strict';
+{
+	let ta = document.querySelector('#ta398');
+	let p = document.querySelector('#p398');
+
+	ta.addEventListener('blur', function() {
+		p.textContent = ta.value;
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp399_1" placeholder="399 (1)">
+<button id="btn399_1">Заблокировать</button>
+<script> // 399 (1)
+'use strict';
+{
+	let inp = document.querySelector('#inp399_1');
+	let btn = document.querySelector('#btn399_1');
+
+	btn.addEventListener('click', function() {
+		inp.disabled = true;
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp399_2" placeholder="399 (2)">
+<button id="btn399_2_lock">Заблокировать</button>
+<button id="btn399_2_unlock">Разблокировать</button>
+<script> // 399 (2)
+'use strict';
+{
+	let inp = document.querySelector('#inp399_2');
+	let lockBtn = document.querySelector('#btn399_2_lock');
+	let unlockBtn = document.querySelector('#btn399_2_unlock');
+
+	lockBtn.addEventListener('click', function() {
+		inp.disabled = true;
+	});
+
+	unlockBtn.addEventListener('click', function() {
+		inp.disabled = false;
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp399_3" placeholder="399 (3)" disabled>
+<button id="btn399_3">Проверить disabled (в консоль)</button>
+<script> // 399 (3)
+'use strict';
+{
+	let inp = document.querySelector('#inp399_3');
+	let btn = document.querySelector('#btn399_3');
+
+	btn.addEventListener('click', function() {
+		console.log(inp.disabled);
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="chk400_1">
+<button id="btn400_1_on">400 (1): Отметить</button>
+<button id="btn400_1_off">Снять</button>
+<script> // 400 (1)
+'use strict';
+{
+	let chk = document.querySelector('#chk400_1');
+	let onBtn = document.querySelector('#btn400_1_on');
+	let offBtn = document.querySelector('#btn400_1_off');
+
+	onBtn.addEventListener('click', function() {
+		chk.checked = true;
+	});
+
+	offBtn.addEventListener('click', function() {
+		chk.checked = false;
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="chk400_2">
+<button id="btn400_2">400 (2): Проверить</button>
+<p id="p400_2"></p>
+<script> // 400 (2)
+'use strict';
+{
+	let chk = document.querySelector('#chk400_2');
+	let btn = document.querySelector('#btn400_2');
+	let p = document.querySelector('#p400_2');
+
+	btn.addEventListener('click', function() {
+		if (chk.checked) {
+			p.textContent = 'привет';
+		} else {
+			p.textContent = 'пока';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="chk401_2">
+<button id="btn401_2">401 (2): Переключить</button>
+<script> // 401 (2)
+'use strict';
+{
+	let chk = document.querySelector('#chk401_2');
+	let btn = document.querySelector('#btn401_2');
+
+	btn.addEventListener('click', function() {
+		chk.checked = !chk.checked;
+	});
+}
+</script>
+
+<hr>
+
+<input type="radio" name="radio402" value="1" checked> 1
+<input type="radio" name="radio402" value="2"> 2
+<input type="radio" name="radio402" value="3"> 3
+<button id="btn402">402: Показать выбранное</button>
+<p id="p402"></p>
+<script> // 402
+'use strict';
+{
+	let radios = document.querySelectorAll('input[name="radio402"]');
+	let btn = document.querySelector('#btn402');
+	let p = document.querySelector('#p402');
+
+	btn.addEventListener('click', function() {
+		for (let radio of radios) {
+			if (radio.checked) {
+				p.textContent = radio.value;
+			}
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp403_1" placeholder="403 (1): измените и снимите фокус">
+<p id="p403_1"></p>
+<script> // 403 (1)
+'use strict';
+{
+	let inp = document.querySelector('#inp403_1');
+	let p = document.querySelector('#p403_1');
+
+	inp.addEventListener('change', function() {
+		p.textContent = this.value;
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="chk403_2"> 403 (2)
+<p id="p403_2"></p>
+<script> // 403 (2)
+'use strict';
+{
+	let chk = document.querySelector('#chk403_2');
+	let p = document.querySelector('#p403_2');
+
+	chk.addEventListener('change', function() {
+		p.textContent = this.checked;
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp403_4" placeholder="403 (4): проверка длины (< 5)">
+<script> // 403 (4)
+'use strict';
+{
+	let inp = document.querySelector('#inp403_4');
+
+	inp.addEventListener('change', function() {
+		if (this.value.length < 5) {
+			this.style.border = '2px solid green';
+		} else {
+			this.style.border = '2px solid red';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp404_1" placeholder="404 (1): введите 5 символов">
+<p id="p404_1"></p>
+<script> // 404 (1)
+'use strict';
+{
+	let inp = document.querySelector('#inp404_1');
+	let p = document.querySelector('#p404_1');
+
+	inp.addEventListener('input', function() {
+		if (this.value.length === 5) {
+			p.textContent = 'Длина текста достигла 5 символов';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp404_2" placeholder="404 (2): лимит 5 символов">
+<p id="p404_2">Можно ввести еще символов: 5</p>
+<script> // 404 (2)
+'use strict';
+{
+	let inp = document.querySelector('#inp404_2');
+	let p = document.querySelector('#p404_2');
+
+	inp.addEventListener('input', function() {
+		let diff = 5 - this.value.length;
+		if (diff >= 0) {
+			p.textContent = 'Можно ввести еще символов: ' + diff;
+		} else {
+			p.textContent = 'Превышено на символов: ' + (-diff);
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp405_1" placeholder="405: 2 символа">
+<input id="inp405_2" placeholder="405: 2 символа">
+<script> // 405
+'use strict';
+{
+	let inp1 = document.querySelector('#inp405_1');
+	let inp2 = document.querySelector('#inp405_2');
+
+	inp1.addEventListener('input', function() {
+		if (this.value.length === 2) {
+			inp2.focus();
+		}
+	});
+
+	inp2.addEventListener('input', function() {
+		if (this.value.length === 2) {
+			this.blur();
+		}
+	});
+}
+</script>
+
+<hr>
+
+<textarea id="ta406_1" placeholder="406 (1): исправленный"></textarea>
+<div id="div406_1"></div>
+<script> // 406 (1)
+'use strict';
+{
+	let textarea = document.querySelector('#ta406_1');
+	let div = document.querySelector('#div406_1');
+
+	textarea.addEventListener('blur', function() {
+		div.textContent = textarea.value;
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="chk406_2">
+<div id="div406_2"></div>
+<button id="btn406_2">406 (2): button</button>
+<script> // 406 (2)
+'use strict';
+{
+	let checkbox = document.querySelector('#chk406_2');
+	let button = document.querySelector('#btn406_2');
+	let div = document.querySelector('#div406_2');
+
+	button.addEventListener('click', function() {
+		if (checkbox.checked) {
+			div.textContent = '111';
+		} else {
+			div.textContent = '222';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="chk406_3">
+<button id="btn406_3">406 (3): button (в консоль)</button>
+<script> // 406 (3)
+'use strict';
+{
+	let checkbox = document.querySelector('#chk406_3');
+	let button = document.querySelector('#btn406_3');
+
+	button.addEventListener('click', function() {
+		if (checkbox.checked) {
+			console.log('+++');
+		} else {
+			console.log('---');
+		}
+	});
+}
+</script>
+</body>
+</html>

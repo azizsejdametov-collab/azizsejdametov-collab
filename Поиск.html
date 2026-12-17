@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+</head>
+<body>
+<ul id="elem385_1">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 385 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem385_1');
+	elem.firstElementChild.style.color = 'red';
+}
+</script>
+
+<ul id="elem385_2">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 385 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem385_2');
+	elem.lastElementChild.style.color = 'red';
+}
+</script>
+
+<ul id="elem385_3">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 385 (3)
+'use strict';
+{
+	let elem = document.querySelector('#elem385_3');
+	for (let child of elem.children) {
+		child.textContent += '!';
+	}
+}
+</script>
+
+<div>
+	<ul>
+		<li>text</li>
+		<li>text</li>
+		<li id="elem386">text</li>
+		<li>text</li>
+		<li>text</li>
+	</ul>
+</div>
+<script> // 386
+'use strict';
+{
+	let elem = document.querySelector('#elem386');
+	elem.parentElement.style.border = '1px solid red';
+}
+</script>
+
+<header>
+	<div>
+		<p>
+			<span id="elem387_1"></span>
+		</p>
+	</div>
+</header>
+<script> // 387 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem387_1');
+	let parent = elem.closest('div');
+	console.log(parent);
+}
+</script>
+
+<header>
+	<div class="www">
+		<p class="www">
+			<span id="elem387_2"></span>
+		</p>
+	</div>
+</header>
+<script> // 387 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem387_2');
+	let parent = elem.closest('.www');
+	console.log(parent);
+}
+</script>
+
+<ul>
+	<li>text</li>
+	<li>text</li>
+	<li id="elem388_1">text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 388 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem388_1');
+	elem.previousElementSibling.textContent += '!';
+}
+</script>
+
+<ul>
+	<li>text</li>
+	<li>text</li>
+	<li id="elem388_2">text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 388 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem388_2');
+	elem.nextElementSibling.textContent += '!';
+}
+</script>
+
+<ul>
+	<li>text</li>
+	<li>text</li>
+	<li id="elem388_3">text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 388 (3)
+'use strict';
+{
+	let elem = document.querySelector('#elem388_3');
+	elem.nextElementSibling.nextElementSibling.textContent += '!';
+}
+</script>
+
+<ul>
+	<li>text1</li>
+	<li>text2</li>
+	<li id="elem388_4">text3</li>
+	<li>text4</li>
+	<li>text5</li>
+</ul>
+<script> // 388 (4)
+'use strict';
+{
+	let elem = document.querySelector('#elem388_4');
+	let prev = elem.previousElementSibling;
+	let next = elem.nextElementSibling;
+	let temp = prev.textContent;
+	prev.textContent = next.textContent;
+	next.textContent = temp;
+}
+</script>
+
+<div id="elem389"></div>
+<script> // 389
+'use strict';
+{
+	let elem = document.getElementById('elem389');
+	elem.textContent = 'text';
+}
+</script>
+
+<ul id="list390">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 390
+'use strict';
+{
+	let list = document.getElementById('list390');
+	let elems = list.getElementsByTagName('li');
+	for (let elem of elems) {
+		elem.style.color = 'red';
+	}
+}
+</script>
+
+<div id="block391">
+	<p class="www">elem 1</p>
+	<p class="www">elem 2</p>
+	<p class="www">elem 3</p>
+</div>
+<script> // 391
+'use strict';
+{
+	let block = document.getElementById('block391');
+	let elems = block.getElementsByClassName('www');
+	for (let elem of elems) {
+		elem.style.color = 'red';
+	}
+}
+</script>
+
+<div id="parent">
+	<p class="www">text</p>
+	<p class="www">text</p>
+	<p class="www">text</p>
+	<p class="ggg">text</p>
+	<p class="ggg">text</p>
+	<p class="ggg">text</p>
+</div>
+<script> // 392
+'use strict';
+{
+	let parent = document.querySelector('#parent');
+	let elems1 = parent.querySelectorAll('.www');
+	let elems2 = parent.querySelectorAll('.ggg');
+	console.log(elems1, elems2);
+}
+</script>
+</body>
+</html>

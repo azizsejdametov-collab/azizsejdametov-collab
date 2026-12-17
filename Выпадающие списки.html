@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+</head>
+<body>
+<select id="select407_1">
+	<option>one</option>
+	<option selected>two</option>
+	<option>three</option>
+</select>
+<button id="btn407_1">407 (1): Вывести выбранное</button>
+<p id="p407_1"></p>
+<script> // 407 (1)
+'use strict';
+{
+	let select = document.querySelector('#select407_1');
+	let btn = document.querySelector('#btn407_1');
+	let p = document.querySelector('#p407_1');
+
+	btn.addEventListener('click', function() {
+		p.textContent = select.value;
+	});
+}
+</script>
+
+<hr>
+
+<select id="select407_2">
+	<option>2020</option>
+	<option>2021</option>
+	<option>2022</option>
+	<option>2023</option>
+	<option>2024</option>
+	<option>2025</option>
+	<option>2026</option>
+	<option>2027</option>
+	<option>2028</option>
+	<option>2029</option>
+	<option>2030</option>
+</select>
+<p id="p407_2">407 (2): выберите год</p>
+<script> // 407 (2)
+'use strict';
+{
+	let select = document.querySelector('#select407_2');
+	let p = document.querySelector('#p407_2');
+
+	select.addEventListener('change', function() {
+		let year = Number(this.value);
+		let date = new Date(year, 2, 0);
+		if (date.getDate() === 29) {
+			p.textContent = year + ' — високосный год';
+		} else {
+			p.textContent = year + ' — не високосный год';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<select id="select408">
+	<option value="1">Понедельник</option>
+	<option value="2">Вторник</option>
+	<option value="3">Среда</option>
+	<option value="4">Четверг</option>
+	<option value="5">Пятница</option>
+	<option value="6">Суббота</option>
+	<option value="7">Воскресенье</option>
+</select>
+<p id="p408">408: выберите день недели</p>
+<script> // 408
+'use strict';
+{
+	let select = document.querySelector('#select408');
+	let p = document.querySelector('#p408');
+
+	select.addEventListener('change', function() {
+		let day = Number(this.value);
+		if (day === 6 || day === 7) {
+			p.textContent = 'Выходной день';
+		} else {
+			p.textContent = 'Рабочий день';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<select id="select409">
+	<option value="1">Январь</option>
+	<option value="2">Февраль</option>
+	<option value="3">Март</option>
+	<option value="4">Апрель</option>
+	<option value="5">Май</option>
+	<option value="6">Июнь</option>
+	<option value="7">Июль</option>
+	<option value="8">Август</option>
+	<option value="9">Сентябрь</option>
+	<option value="10">Октябрь</option>
+	<option value="11">Ноябрь</option>
+	<option value="12">Декабрь</option>
+</select>
+<script> // 409
+'use strict';
+{
+	let select = document.querySelector('#select409');
+	let now = new Date();
+	select.value = now.getMonth() + 1;
+}
+</script>
+
+<hr>
+
+<input id="inp410_1" placeholder="410 (1): индекс (0, 1, 2)">
+<select id="select410_1">
+	<option>Пункт 0</option>
+	<option>Пункт 1</option>
+	<option>Пункт 2</option>
+	<option>Пункт 3</option>
+</select>
+<script> // 410 (1)
+'use strict';
+{
+	let inp = document.querySelector('#inp410_1');
+	let select = document.querySelector('#select410_1');
+
+	inp.addEventListener('blur', function() {
+		select.selectedIndex = Number(this.value);
+	});
+}
+</script>
+
+<hr>
+
+<select id="select410_2">
+	<option>Понедельник</option>
+	<option>Вторник</option>
+	<option>Среда</option>
+	<option>Четверг</option>
+	<option>Пятница</option>
+	<option>Суббота</option>
+	<option>Воскресенье</option>
+</select>
+<script> // 410 (2)
+'use strict';
+{
+	let select = document.querySelector('#select410_2');
+	let day = new Date().getDay();
+	if (day === 0) {
+		select.selectedIndex = 6;
+	} else {
+		select.selectedIndex = day - 1;
+	}
+}
+</script>
+
+<hr>
+
+<select id="select412">
+	<option value="1">one</option>
+	<option value="2">two</option>
+	<option value="3">three</option>
+</select>
+<script> // 412
+'use strict';
+{
+	let select = document.querySelector('#select412');
+	for (let option of select) {
+		option.textContent += ' ' + option.value;
+	}
+}
+</script>
+
+<hr>
+
+<select id="select413">
+	<option value="1">one</option>
+	<option value="2" selected>two</option>
+	<option value="3">three</option>
+</select>
+<script> // 413
+'use strict';
+{
+	let select = document.querySelector('#select413');
+	for (let option of select) {
+		if (option.selected) {
+			option.text += '!';
+		} else {
+			option.text += '?';
+		}
+	}
+}
+</script>
+
+<hr>
+
+<select id="select414">
+	<option>one</option>
+	<option>two</option>
+	<option>three</option>
+</select>
+<button id="btn414">414: Выбрать последний</button>
+<script> // 414
+'use strict';
+{
+	let select = document.querySelector('#select414');
+	let btn = document.querySelector('#btn414');
+
+	btn.addEventListener('click', function() {
+		select[select.length - 1].selected = true;
+	});
+}
+</script>
+
+<hr>
+
+<select id="select415_1">
+	<option value="1">one</option>
+	<option value="2" selected>two</option>
+	<option value="3">three</option>
+</select>
+<button id="btn415_1">415 (1): Вывести текст</button>
+<p id="p415_1"></p>
+<script> // 415 (1)
+'use strict';
+{
+	let select = document.querySelector('#select415_1');
+	let btn = document.querySelector('#btn415_1');
+	let p = document.querySelector('#p415_1');
+
+	btn.addEventListener('click', function() {
+		p.textContent = select[select.selectedIndex].text;
+	});
+}
+</script>
+
+<hr>
+
+<select id="select415_2">
+	<option value="1">one</option>
+	<option value="2" selected>two</option>
+	<option value="3">three</option>
+</select>
+<button id="btn415_2">415 (2): Добавить !</button>
+<script> // 415 (2)
+'use strict';
+{
+	let select = document.querySelector('#select415_2');
+	let btn = document.querySelector('#btn415_2');
+
+	btn.addEventListener('click', function() {
+		select[select.selectedIndex].text += '!';
+	});
+}
+</script>
+</body>
+</html>
